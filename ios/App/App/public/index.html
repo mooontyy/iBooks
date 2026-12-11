@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>iBooks</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="profileBtn" aria-label="Settings"><img id="profileImg" alt="" draggable="false"><svg id="profileIcon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 19.6c1.3-3.2 3.8-4.8 6.8-4.8s5.5 1.6 6.8 4.8"/></svg></button>
+    <div id="titleBlock">
+      <div id="userName">Moon</div>
+      <button id="filterBtn"><span id="filterLabel">All Books</span><svg class="chev" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+    </div>
+    <button class="iconBtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 5 5"/></svg></button>
+    <button class="iconBtn" id="filterIconBtn" aria-label="Filter"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 5.2h16.4l-6.4 7.1v6.1l-3.6-1.9v-4.2z"/></svg></button>
+    <button class="iconBtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+  </header>
+  <div id="searchRow" class="hidden">
+    <input id="searchInput" type="search" placeholder="Search your books…" autocomplete="off">
+    <button id="searchClose">Cancel</button>
+  </div>
+  <div id="panelBackdrop" class="hidden"></div>
+  <div id="filterMenu" class="panel hidden"></div>
+  <div id="mainMenu" class="panel hidden"></div>
+  <div id="manageBar" class="hidden">
+    <span id="manageText">Managing your library — tap a book to edit it.</span>
+    <button id="manageDone">Done</button>
+  </div>
+  <main id="shelfScroll"><div id="shelves"></div></main>
+  <button id="addBtn" aria-label="Add a book">
+    <svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.8C10.5 4.2 8.1 3.5 4.6 3.5v15.2c3.5 0 5.9.7 7.4 2.3 1.5-1.6 3.9-2.3 7.4-2.3V3.5c-3.5 0-5.9.7-7.4 2.3z"/><path d="M12 5.8V21"/></svg>
+  </button>
+  <input type="file" id="bookFile" accept=".pdf,.epub,.txt,.md,application/pdf,application/epub+zip,text/plain,text/markdown" multiple class="hidden">
+  <input type="file" id="imageFile" accept="image/*" class="hidden">
+  <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/*" class="hidden">
+</div>
+
+<div id="sheetBackdrop" class="hidden"></div>
+<section id="sheet" class="hidden" aria-modal="true"></section>
+
+<div id="reader" class="hidden">
+  <div id="readerTop" class="chrome">
+    <button class="rBtn" id="readerBack" aria-label="Back"><svg class="flipRtl" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <div id="readerTitle"></div>
+    <button class="rBtn" id="readerGrid" aria-label="All pages"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.8" y="3.8" width="6.8" height="6.8" rx="1.8"/><rect x="13.4" y="3.8" width="6.8" height="6.8" rx="1.8"/><rect x="3.8" y="13.4" width="6.8" height="6.8" rx="1.8"/><rect x="13.4" y="13.4" width="6.8" height="6.8" rx="1.8"/></svg></button>
+    <button class="rBtn" id="readerBookmark" aria-label="Save this page"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#d7263d" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10V20.6l-5-3.5-5 3.5z"/></svg></button>
+  </div>
+  <div id="pages"></div>
+  <div id="readerBottom" class="chrome">
+    <div id="pagePill">1 of 1</div>
+    <div id="thumbStrip"></div>
+  </div>
+  <div id="gridView" class="hidden"></div>
+  <div id="readerMsg" class="hidden"></div>
+</div>
+
+<div id="toast" class="hidden" role="status"></div>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

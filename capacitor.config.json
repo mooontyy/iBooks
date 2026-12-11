@@ -1,0 +1,10 @@
+{
+  "appId": "com.moon.reader",
+  "appName": "iBooks",
+  "webDir": "www",
+  "backgroundColor": "#faf6ee",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}
