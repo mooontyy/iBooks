@@ -65,7 +65,7 @@ workflows:
           mkdir -p "$CM_BUILD_DIR/build/Payload"
           cp -R "$APP_PATH" "$CM_BUILD_DIR/build/Payload/Moon.app"
           (cd "$CM_BUILD_DIR/build" && zip -qry "$CM_BUILD_DIR/Moon-unsigned.ipa" Payload)
-          ls -lh "$CM_BUILD_DIR/Moon-unsigned.ipa
+          ls -lh "$CM_BUILD_DIR/Moon-unsigned.ipa"
     artifacts:
       - Moon-unsigned.ipa
       - build/xcodebuild.log
